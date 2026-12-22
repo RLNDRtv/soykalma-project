@@ -42,7 +42,7 @@ export function PranayamaPlayer({ lang }: { lang: "es" | "en" }) {
             <button
               type="button"
               onClick={() => { setPhase("inhale"); setSec(4); setActive(!active); }}
-              className="px-7 py-3.5 rounded-full bg-[#18332E] text-[#F7F2EA] text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 hover:bg-[#C06C47] transition shadow-md"
+              className="px-7 py-3.5 rounded-full bg-[#EFE7DB] text-[#18332E] text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 hover:bg-[#C06C47] transition shadow-md"
             >
               {active ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               {active ? (lang === "es" ? "Reiniciar" : "Reset") : (lang === "es" ? "Empezar a respirar" : "Start breathing")}
@@ -71,3 +71,4 @@ export function PranayamaPlayer({ lang }: { lang: "es" | "en" }) {
     </section>
   );
 }
+
