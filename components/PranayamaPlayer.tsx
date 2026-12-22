@@ -96,3 +96,4 @@ export function PranayamaPlayer({ lang }: { lang: "es" | "en" }) {
     </section>
   );
 }
+

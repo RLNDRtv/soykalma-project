@@ -26,7 +26,7 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#F7F2EA] text-[#18332E]">
-      <BreathPreloader />
+      
       <FilmGrain />
 
       <div className="bg-[#18332E] text-[#F7F2EA] text-[11px] tracking-[0.26em] py-2.5 overflow-hidden">
@@ -205,5 +205,6 @@ export default function Home() {
     </main>
   );
 }
+
 
 
