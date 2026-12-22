@@ -79,7 +79,7 @@ export default function Home() {
 
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="lg:col-span-5 relative">
             <div className="relative rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-[#EAE0D2]">
-              <img src="/images/yoga-mar-1.jpg" alt="Yoga en Coronado" className="w-full h-full object-cover object-center" />
+              <video src="/images/hero-loop.mp4" poster="/images/yoga-mar-1.jpg" autoPlay loop muted playsInline className="w-full h-full object-cover" />
             </div>
           </motion.div>
         </div>
@@ -205,6 +205,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
