@@ -1,138 +1,163 @@
 ﻿"use client";
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, X } from "lucide-react";
+
+export function MysticEyeRain() {
+  const drops = [
+    { left: "8%", delay: 0, dur: 9, size: 22 },
+    { left: "22%", delay: 2.5, dur: 11, size: 18 },
+    { left: "38%", delay: 1.2, dur: 10, size: 24 },
+    { left: "64%", delay: 3.4, dur: 12, size: 20 },
+    { left: "79%", delay: 0.8, dur: 9.5, size: 22 },
+    { left: "91%", delay: 4.1, dur: 11.5, size: 18 },
+  ];
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      {drops.map((d, i) => (
+        <motion.div
+          key={i}
+          style={{ left: d.left }}
+          initial={{ y: -60, opacity: 0 }}
+          animate={{ y: 520, opacity: [0, 0.28, 0.28, 0] }}
+          transition={{ duration: d.dur, repeat: Infinity, delay: d.delay, ease: "linear" }}
+          className="absolute top-0 text-[#18332E]"
+        >
+          <svg width={d.size} height={d.size * 1.4} viewBox="0 0 32 46" fill="none">
+            {/* Ojo místico / gota */}
+            <path
+              d="M16 4C9 14 4 21 4 28C4 35 9.4 40 16 40C22.6 40 28 35 28 28C28 21 23 14 16 4Z"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              fill="#EFE7DB"
+              fillOpacity="0.4"
+            />
+            <path
+              d="M7 27C10.5 22.5 21.5 22.5 25 27C21.5 31.5 10.5 31.5 7 27Z"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <circle cx="16" cy="27" r="2.8" fill="#C06C47" />
+          </svg>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export function LotusDivider() {
   return (
-    <div className="py-12 flex flex-col items-center justify-center overflow-hidden">
-      <motion.svg
-        width="120"
-        height="72"
-        viewBox="0 0 120 72"
-        fill="none"
-        xmlns="http://w3.org"
-        initial={{ opacity: 0, scale: 0.85 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        className="text-[#C06C47]"
-      >
-        {/* Pétalo central */}
-        <motion.path
-          d="M60 10C50 28 50 48 60 62C70 48 70 28 60 10Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          transition={{ duration: 1.5 }}
-        />
-        {/* Pétalos laterales internos */}
-        <motion.path
-          d="M60 62C42 52 34 34 38 18C48 26 56 42 60 62Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          transition={{ duration: 1.6, delay: 0.2 }}
-        />
-        <motion.path
-          d="M60 62C78 52 86 34 82 18C72 26 64 42 60 62Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          transition={{ duration: 1.6, delay: 0.2 }}
-        />
-        {/* Pétalos externos */}
-        <motion.path
-          d="M60 62C32 60 16 46 16 30C30 34 46 46 60 62Z"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          transition={{ duration: 1.8, delay: 0.35 }}
-        />
-        <motion.path
-          d="M60 62C88 60 104 46 104 30C90 34 74 46 60 62Z"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          transition={{ duration: 1.8, delay: 0.35 }}
-        />
-        {/* Onda inferior */}
-        <motion.path
-          d="M12 66C36 62 84 62 108 66"
-          stroke="#18332E"
-          strokeOpacity="0.35"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-      </motion.svg>
+    <div className="relative py-20 px-6 overflow-hidden bg-[#F7F2EA] border-y border-[#18332E]/10">
+      <MysticEyeRain />
+
+      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center justify-center">
+        {/* Ondas concéntricas estilo Yogamaya NYC */}
+        <div className="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+          {[1, 2, 3, 4].map((ring) => (
+            <motion.div
+              key={ring}
+              animate={{ scale: [1, 1.05, 1], opacity: [0.18, 0.35, 0.18] }}
+              transition={{ duration: 5 + ring, repeat: Infinity, ease: "easeInOut", delay: ring * 0.4 }}
+              style={{ width: `${ring * 68}px`, height: `${ring * 68}px` }}
+              className="absolute rounded-full border border-[#18332E]/30 pointer-events-none"
+            />
+          ))}
+
+          {/* Mano y Flor de Loto con volumen, textura de grabado y sombras 3D */}
+          <motion.svg
+            width="230"
+            height="230"
+            viewBox="0 0 240 240"
+            fill="none"
+            xmlns="http://w3.org"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.1, ease: "easeOut" }}
+            className="relative z-10 drop-shadow-[0_14px_24px_rgba(24,51,46,0.16)]"
+          >
+            <defs>
+              <linearGradient id="lotusFront" x1="120" y1="32" x2="120" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#E6B89C" />
+                <stop offset="55%" stopColor="#C06C47" />
+                <stop offset="100%" stopColor="#7C3F27" />
+              </linearGradient>
+              <linearGradient id="lotusBack" x1="120" y1="45" x2="120" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#EFE7DB" />
+                <stop offset="100%" stopColor="#B89B84" />
+              </linearGradient>
+              <linearGradient id="handGrad" x1="120" y1="135" x2="120" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F5EDE1" />
+                <stop offset="65%" stopColor="#DFD1BE" />
+                <stop offset="100%" stopColor="#B5A38C" />
+              </linearGradient>
+            </defs>
+
+            {/* Pétalos traseros con sombra */}
+            <path
+              d="M120 136C82 130 58 106 58 78C82 86 104 106 120 136Z"
+              fill="url(#lotusBack)"
+              stroke="#18332E"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M120 136C158 130 182 106 182 78C158 86 136 106 120 136Z"
+              fill="url(#lotusBack)"
+              stroke="#18332E"
+              strokeWidth="1.5"
+            />
+
+            {/* Pétalos medios con volumen 3D */}
+            <path
+              d="M120 138C92 122 80 92 88 62C104 76 114 104 120 138Z"
+              fill="url(#lotusFront)"
+              stroke="#18332E"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M120 138C148 122 160 92 152 62C136 76 126 104 120 138Z"
+              fill="url(#lotusFront)"
+              stroke="#18332E"
+              strokeWidth="1.5"
+            />
+
+            {/* Pétalo central protagonista con nervadura grabada */}
+            <path
+              d="M120 36C104 66 104 106 120 140C136 106 136 66 120 36Z"
+              fill="url(#lotusFront)"
+              stroke="#18332E"
+              strokeWidth="1.7"
+            />
+            <path
+              d="M120 48V132"
+              stroke="#F7F2EA"
+              strokeOpacity="0.65"
+              strokeWidth="1.1"
+              strokeDasharray="2 2"
+            />
+
+            {/* Tallo y mano mística estilo grabado Yogamaya */}
+            <path d="M120 140V162" stroke="#18332E" strokeWidth="2.2" strokeLinecap="round" />
+            <path
+              d="M94 176C94 164 105 158 120 158C135 158 146 164 146 176L142 214C142 220 134 224 120 224C106 224 98 220 98 214L94 176Z"
+              fill="url(#handGrad)"
+              stroke="#18332E"
+              strokeWidth="1.6"
+            />
+            {/* Líneas de grabado en dedos y palma */}
+            <path d="M107 160V188M120 158V192M133 160V188" stroke="#18332E" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M104 198C112 194 128 194 136 198" stroke="#18332E" strokeWidth="1.2" strokeLinecap="round" />
+            <circle cx="120" cy="206" r="3" fill="#C06C47" />
+          </motion.svg>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function SacredMandalaBg() {
-  return (
-    <motion.div
-      animate={{ rotate: 360 }}
-      transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
-      className="pointer-events-none select-none fixed -top-32 -right-32 z-0 opacity-[0.06] text-[#18332E]"
-      aria-hidden="true"
-    >
-      <svg width="520" height="520" viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="92" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
-        <circle cx="100" cy="100" r="74" stroke="currentColor" strokeWidth="0.8" />
-        <circle cx="100" cy="100" r="52" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 4" />
-        <polygon points="100,12 176,144 24,144" stroke="currentColor" strokeWidth="0.7" />
-        <polygon points="100,188 176,56 24,56" stroke="currentColor" strokeWidth="0.7" />
-      </svg>
-    </motion.div>
-  );
+  return null;
 }
 
 export function WelcomeRetreatCard({ lang }: { lang: "es" | "en" }) {
-  const [open, setOpen] = useState(true);
-  if (!open) return null;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.2, duration: 0.7 }}
-      className="fixed bottom-6 left-6 z-40 max-w-[270px] rounded-2xl bg-[#F7F2EA]/95 backdrop-blur-md border border-[#C06C47]/40 p-4 shadow-2xl text-[#18332E]"
-    >
-      <button
-        type="button"
-        onClick={() => setOpen(false)}
-        aria-label="Cerrar"
-        className="absolute top-2.5 right-2.5 text-[#18332E]/50 hover:text-[#18332E]"
-      >
-        <X className="w-4 h-4" />
-      </button>
-      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C06C47]">
-        <Sparkles className="w-3.5 h-3.5" />
-        <span>{lang === "es" ? "CORONADO · 6:30 AM" : "CORONADO · 6:30 AM"}</span>
-      </div>
-      <p className="font-serif text-lg leading-snug mt-1">
-        {lang === "es" ? "Tu primera sesión frente al Pacífico" : "Your first session by the Pacific"}
-      </p>
-      <p className="text-xs text-[#18332E]/75 mt-1 leading-relaxed">
-        {lang === "es"
-          ? "Cupos íntimos en playa o modalidad 1:1 personalizada."
-          : "Intimate beach groups or private 1:1 sessions."}
-      </p>
-      <a
-        href="https://wa.me"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-[#C06C47] hover:underline"
-      >
-        {lang === "es" ? "Reservar cupo →" : "Book your spot →"}
-      </a>
-    </motion.div>
-  );
+  return null;
 }
-
