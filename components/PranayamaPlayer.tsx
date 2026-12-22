@@ -1,99 +1,73 @@
 ﻿"use client";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Play, Pause } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 
 export function PranayamaPlayer({ lang }: { lang: "es" | "en" }) {
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<"inhale" | "hold" | "exhale">("inhale");
+  const [sec, setSec] = useState(4);
 
   useEffect(() => {
-    if (!active) {
-      setPhase("inhale");
-      return;
-    }
-    let mounted = true;
-    const cycle = () => {
-      if (!mounted) return;
-      setPhase("inhale");
-      setTimeout(() => {
-        if (mounted) setPhase("hold");
-      }, 4000);
-      setTimeout(() => {
-        if (mounted) setPhase("exhale");
-      }, 8000);
-    };
-    cycle();
-    const interval = setInterval(cycle, 14000);
-    return () => {
-      mounted = false;
-      clearInterval(interval);
-    };
-  }, [active]);
+    if (!active) return;
+    const id = setInterval(() => {
+      setSec((prev) => {
+        if (prev > 1) return prev - 1;
+        if (phase === "inhale") { setPhase("hold"); return 4; }
+        if (phase === "hold") { setPhase("exhale"); return 6; }
+        setActive(false); setPhase("inhale"); return 4;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [active, phase]);
 
-  const t = {
-    es: {
-      eyebrow: "Un ciclo, aquí",
-      title: "Catorce segundos frente al mar, sin salir de la página.",
-      inhale: "Inhala",
-      hold: "Sostén",
-      exhale: "Exhala",
-      idle: "4 segundos de entrada, 4 de pausa, 6 de salida.",
-      start: "Empezar a respirar",
-      stop: "Pausar",
-    },
-    en: {
-      eyebrow: "One cycle, here",
-      title: "Fourteen seconds by the water, without leaving the page.",
-      inhale: "Inhale",
-      hold: "Hold",
-      exhale: "Exhale",
-      idle: "Four seconds in, four to pause, six to leave.",
-      start: "Start breathing",
-      stop: "Pause",
-    },
-  }[lang];
-
-  const scale = !active ? 1 : phase === "inhale" || phase === "hold" ? 1.42 : 0.9;
-  const duration = !active ? 0.6 : phase === "inhale" ? 4 : phase === "hold" ? 0.45 : 6;
-  const phaseLabel = t[phase];
+  const label = lang === "es"
+    ? (phase === "inhale" ? "Inhala suave" : phase === "hold" ? "Sostén" : "Exhala largo")
+    : (phase === "inhale" ? "Inhale softly" : phase === "hold" ? "Hold" : "Exhale slowly");
 
   return (
-    <section className="relative bg-indigo text-paper overflow-hidden">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-24 md:px-10 md:py-32 lg:grid-cols-12">
-        <div className="lg:col-span-5 space-y-6">
-          <p className="font-deva text-2xl text-[#d7b5a4]">प्राण</p>
-          <h2 className="font-serif text-4xl leading-[1.05] md:text-6xl">{t.title}</h2>
-          <p className="max-w-md text-base leading-relaxed text-paper/70">{!active ? t.idle : phaseLabel}</p>
-          <button
-            type="button"
-            onClick={() => setActive(!active)}
-            aria-pressed={active}
-            className="inline-flex items-center gap-3 border border-paper/40 px-6 py-3 text-sm text-paper transition hover:bg-paper hover:text-indigo"
-          >
-            {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            {active ? t.stop : t.start}
-          </button>
-          <p className="text-xs text-paper/45">{t.eyebrow}</p>
+    <section className="py-24 px-6 bg-[#EFE7DB] text-[#18332E] border-b border-[#18332E]/10">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+        <div className="md:col-span-6 space-y-6">
+          <p className="text-xs font-bold tracking-[0.28em] text-[#C06C47] uppercase">
+            {lang === "es" ? "PRANAYAMA · PAUSA CONSCIENTE" : "PRANAYAMA · MINDFUL PAUSE"}
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl leading-tight">
+            {lang === "es" ? "Catorce segundos frente al mar, sin salir de la página." : "Fourteen seconds by the sea, right here."}
+          </h2>
+          <p className="text-base text-[#18332E]/80">
+            {lang === "es" ? "4 segundos de entrada, 4 de pausa, 6 de salida." : "4 seconds in, 4 hold, 6 seconds out."}
+          </p>
+          <div className="flex items-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={() => { setPhase("inhale"); setSec(4); setActive(!active); }}
+              className="px-7 py-3.5 rounded-full bg-[#18332E] text-[#F7F2EA] text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 hover:bg-[#C06C47] transition shadow-md"
+            >
+              {active ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              {active ? (lang === "es" ? "Reiniciar" : "Reset") : (lang === "es" ? "Empezar a respirar" : "Start breathing")}
+            </button>
+            <span className="text-xs text-[#18332E]/60">{lang === "es" ? "Un ciclo, aquí" : "One cycle, here"}</span>
+          </div>
         </div>
 
-        <div className="lg:col-span-7 flex h-[22rem] items-center justify-center md:h-[28rem]">
+        <div className="md:col-span-6 flex justify-center">
           <motion.div
-            animate={{ scale, opacity: active ? 0.55 : 0.28 }}
-            transition={{ duration, ease: "easeInOut" }}
-            className="absolute h-64 w-64 rounded-full bg-[#6f93a3]/30 blur-3xl"
-          />
-          <motion.div
-            animate={{ scale }}
-            transition={{ duration, ease: "easeInOut" }}
-            className="relative flex h-56 w-56 items-center justify-center rounded-full border border-paper/50 bg-indigo md:h-72 md:w-72"
+            animate={{ scale: active ? (phase === "exhale" ? 0.94 : 1.08) : 1 }}
+            transition={{ duration: phase === "exhale" ? 6 : 4, ease: "easeInOut" }}
+            className="w-72 h-72 rounded-full bg-[#F7F2EA] border border-[#C06C47]/40 shadow-xl flex flex-col items-center justify-center relative"
           >
-            <div className="absolute inset-4 rounded-full border border-paper/15" />
-            <span className="font-serif text-4xl italic md:text-5xl">{!active ? "4 · 4 · 6" : phaseLabel}</span>
+            <div className="w-60 h-60 rounded-full border border-[#18332E]/10 flex flex-col items-center justify-center text-center px-6">
+              <span className="font-serif italic text-3xl text-[#18332E]">
+                {active ? `${label} · ${sec}s` : "4 · 4 · 6"}
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C06C47] mt-2 font-semibold">
+                {lang === "es" ? "Ritmo calma" : "Calm rhythm"}
+              </span>
+            </div>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
-
