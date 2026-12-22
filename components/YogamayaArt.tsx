@@ -135,3 +135,4 @@ export function WelcomeRetreatCard({ lang }: { lang: "es" | "en" }) {
     </motion.div>
   );
 }
+
