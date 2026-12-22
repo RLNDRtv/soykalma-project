@@ -5,7 +5,7 @@ import { Sparkles, MapPin, Clock, ArrowUpRight, CheckCircle2, Compass, HeartHand
 import { SacredMandala } from "@/components/SacredMandala";
 import { BreathPreloader, FilmGrain } from "@/components/LuxuryEffects";
 import { PranayamaPlayer } from "@/components/PranayamaPlayer";
-import { COPY } from "@/components/copy"; import { MetricsStrip, FaqSection, FloatingWhatsApp } from "@/components/SoyKalmaExtras";
+import { COPY } from "@/components/copy"; import { LotusDivider, SacredMandalaBg, WelcomeRetreatCard } from "@/components/YogamayaArt"; import { MetricsStrip, FaqSection, FloatingWhatsApp } from "@/components/SoyKalmaExtras";
 
 export default function Home() {
   const [lang, setLang] = useState<"es" | "en">("es");
@@ -85,7 +85,7 @@ export default function Home() {
         </div>
       </section>
 
-      <MetricsStrip lang={lang} /> <PranayamaPlayer lang={lang} />
+      <SacredMandalaBg /> <MetricsStrip lang={lang} /> <LotusDivider /> <PranayamaPlayer lang={lang} />
       <section id="practica" className="py-24 px-6 bg-[#EFE7DB] border-y border-[#18332E]/10">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-bold tracking-[0.28em] text-[#C06C47] uppercase mb-3">{t.practiceEyebrow}</p>
@@ -199,12 +199,13 @@ export default function Home() {
         </div>
       </section>
 
-      <FaqSection lang={lang} /> <FloatingWhatsApp /> <footer className="py-10 px-6 border-t border-[#18332E]/10 text-center text-xs text-[#18332E]/65">
+      <FaqSection lang={lang} /> <WelcomeRetreatCard lang={lang} /> <FloatingWhatsApp /> <footer className="py-10 px-6 border-t border-[#18332E]/10 text-center text-xs text-[#18332E]/65">
         <p>© 2026 SoyKalma Project · Coronado, Panamá · WhatsApp +507 6276-5391</p>
       </footer>
     </main>
   );
 }
+
 
 
 
